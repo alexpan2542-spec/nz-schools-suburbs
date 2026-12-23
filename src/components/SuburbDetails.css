@@ -1,0 +1,53 @@
+.rent-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+/* "House", "Apartment": a heading row for each dwelling type */
+.rent-table__group {
+  padding: 12px 0 4px;
+  border-bottom: 1px solid #dadce0;
+  font-weight: 600;
+  text-align: left;
+  color: #3c4043;
+}
+
+.rent-table__bedrooms {
+  padding: 6px 12px 6px 0;
+  font-weight: 400;
+  text-align: left;
+  color: #5f6368;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.rent-table__rent {
+  padding: 6px 0;
+  text-align: right;
+}
+
+.rent-table__rent strong {
+  font-weight: 600;
+  color: #174ea6; /* dark blue, like the house markers */
+}
+
+.rent-table__range {
+  font-size: 12px;
+  color: #70757a;
+}
+
+/* Line 2 of every row ("Jul 2026 · 24 bonds"), so all rows are the same height */
+.rent-table__flags {
+  display: block;
+  font-size: 11px;
+  color: #70757a;
+}
+
+.rent-table__few {
+  color: #b06000; /* amber: use with care */
+}
+
+.rent-table__none {
+  color: #70757a;
+}

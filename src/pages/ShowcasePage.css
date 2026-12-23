@@ -1,0 +1,105 @@
+/* The page scrolls normally (unlike the map page, which fills the window) */
+.showcase {
+  min-height: 100%;
+  background: #f8f9fa;
+  padding: 0 24px 40px;
+  box-sizing: border-box;
+}
+
+/* Two columns: CV panel (left) and the projects (right) */
+.showcase__layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-top: 24px;
+}
+
+/* The CV panel is position: fixed (out of the grid), so say where this goes */
+.showcase__main {
+  grid-column: 2;
+}
+
+.showcase__header {
+  padding: 4px 0 16px;
+}
+
+.showcase__eyebrow {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #188038;
+}
+
+.showcase__title {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 3vw, 30px);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.showcase__intro {
+  margin: 0 0 6px;
+  max-width: 760px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #5f6368;
+}
+
+.showcase__open {
+  margin: 0;
+  font-size: 14px;
+  color: #80868b;
+}
+
+.showcase__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.showcase__more {
+  padding: 20px;
+  border: 2px dashed #dadce0;
+  border-radius: 16px;
+  text-align: center;
+  color: #5f6368;
+}
+
+.showcase__more h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #3c4043;
+}
+
+.showcase__more p {
+  margin: 0;
+}
+
+/* While the map page's code downloads (App.tsx) */
+.page-loading {
+  margin: 0;
+  padding: 24px;
+  color: #5f6368;
+}
+
+/* Narrow screens: CV on top, projects below */
+@media (max-width: 900px) {
+  .showcase {
+    padding: 0 16px 32px;
+  }
+
+  .showcase__layout {
+    grid-template-columns: 1fr;
+    padding-top: 16px;
+  }
+
+  .showcase__main {
+    grid-column: auto;
+  }
+}

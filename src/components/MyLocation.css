@@ -1,0 +1,62 @@
+/* "My location" button with the zoom buttons (same size and look as + / −) */
+.locate-control {
+  position: relative;
+}
+
+.locate-control__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: #fff;
+  color: #3c4043;
+  cursor: pointer;
+}
+
+.locate-control__button:hover {
+  background: #f4f4f4;
+}
+
+/* We know where you are: the icon turns the colour of the location dot */
+.locate-control__button.is-ready {
+  color: #e8710a;
+}
+
+.locate-control__button.is-denied,
+.locate-control__button.is-unavailable {
+  color: #9aa0a6;
+}
+
+.locate-control__button.is-locating {
+  cursor: progress;
+}
+
+.locate-control__button.is-locating svg {
+  animation: locate-pulse 1s ease-in-out infinite;
+}
+
+@keyframes locate-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Short message to the left of the button (the button is at the right edge) */
+.locate-control__message {
+  position: absolute;
+  top: 0;
+  right: 40px;
+  width: 240px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #202124;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+}

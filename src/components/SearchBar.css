@@ -1,0 +1,80 @@
+/* Search bar: a pill inside the search panel card (the panel does the positioning) */
+.search-bar {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0 4px 0 20px;
+
+  background: #fff;
+  border: 1px solid #dadce0;
+  border-radius: 24px;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.search-bar:hover,
+.search-bar:focus-within {
+  border-color: transparent;
+  box-shadow:
+    0 1px 6px rgba(32, 33, 36, 0.28),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.search-bar__input {
+  flex: 1;
+  min-width: 0; /* lets the input shrink inside flex on small screens */
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 16px; /* 16px or more stops iPhone Safari from zooming in */
+  color: #202124;
+}
+
+.search-bar__input::placeholder {
+  color: #70757a;
+}
+
+/* Hide the browser's own "x" in type="search": we draw our own clear button */
+.search-bar__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.search-bar__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  color: #5f6368;
+}
+
+.search-bar__button:hover {
+  background: rgba(60, 64, 67, 0.08);
+}
+
+.search-bar__button:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: -2px;
+}
+
+.search-bar__button svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+/* Wraps the bar and its dropdown, so the dropdown can be placed right under the bar */
+.search-box {
+  position: relative;
+}

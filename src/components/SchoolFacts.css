@@ -1,0 +1,671 @@
+/* The school panel's facts: rows (layer 1) and the slide-over detail view (layer 2). */
+
+/* ---------- layer 1: one line per fact, a link under it ---------- */
+.fact-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact-group-note {
+  margin: -4px 0 4px;
+  font-size: 12px;
+  color: #5f6368;
+}
+
+.fact-row {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 0 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f3f4;
+  font-size: 14px;
+}
+
+.fact-row:last-child {
+  border-bottom: none;
+}
+
+.fact-row__label {
+  grid-row: span 2;
+  color: #5f6368;
+}
+
+.fact-row__value {
+  color: #202124;
+}
+
+.fact-row__link,
+.fact-sources {
+  justify-self: start;
+  margin-top: 2px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: #1a73e8;
+  cursor: pointer;
+}
+
+.fact-row__link:hover,
+.fact-sources:hover {
+  text-decoration: underline;
+}
+
+.fact-sources {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+/* Links at the bottom of the panel: the ERO report, data sources */
+.fact-links {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #dadce0;
+  font-size: 13px;
+  color: #5f6368;
+}
+
+.fact-links p {
+  margin: 0 0 4px;
+}
+
+/* ---------- layer 2: slides over the whole panel ---------- */
+.fact-detail {
+  position: absolute;
+  inset: 0;
+  z-index: 2; /* above the panel's ✕ */
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  animation: fact-slide-in 0.2s ease-out;
+}
+
+@keyframes fact-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fact-detail {
+    animation: none;
+  }
+}
+
+.fact-detail__bar {
+  flex: none;
+  padding: 8px 12px;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.fact-detail__back {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 16px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: #1a73e8;
+  cursor: pointer;
+}
+
+.fact-detail__back:hover {
+  background: #f1f3f4;
+}
+
+.fact-detail__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 24px;
+  font-size: 14px;
+}
+
+.fact-detail__title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.fact-subtitle {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3c4043;
+}
+
+.fact-text {
+  margin: 0 0 8px;
+}
+
+.fact-muted {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #70757a;
+}
+
+.fact-big {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.fact-big span {
+  font-size: 14px;
+  font-weight: 400;
+  color: #5f6368;
+}
+
+.fact-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+
+.fact-facts dt {
+  color: #5f6368;
+}
+
+.fact-facts dd {
+  margin: 0;
+}
+
+.fact-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.fact-list li + li {
+  margin-top: 4px;
+}
+
+/* What it is / How we got it / Source / Limits: at the end of every detail view */
+.fact-about {
+  margin: 24px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #dadce0;
+  font-size: 13px;
+}
+
+.fact-about dt {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #3c4043;
+}
+
+.fact-about dt:first-child {
+  margin-top: 0;
+}
+
+.fact-about dd {
+  margin: 2px 0 0;
+  color: #5f6368;
+}
+
+.fact-table {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.fact-table summary {
+  color: #1a73e8;
+  cursor: pointer;
+}
+
+.fact-table table {
+  margin-top: 6px;
+  border-collapse: collapse;
+}
+
+.fact-table th,
+.fact-table td {
+  padding: 2px 16px 2px 0;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- horizontal bars (ethnicity, NCEA) ---------- */
+.fact-bars {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact-bars li {
+  display: grid;
+  grid-template-columns: 110px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.fact-bar__track {
+  height: 10px;
+  background: #f1f3f4;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.fact-bar__fill {
+  display: block;
+  height: 100%;
+  background: #1a73e8;
+}
+
+.fact-bar__value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- roll history: a line chart (one series) ---------- */
+.roll-line svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y; /* a finger can still scroll the panel */
+}
+
+.roll-line__grid {
+  stroke: #f1f3f4;
+  stroke-width: 1;
+}
+
+.roll-line__axis {
+  font-size: 10px;
+  fill: #5f6368;
+}
+
+.roll-line__line {
+  fill: none;
+  stroke: #1a73e8;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.roll-line__dot {
+  fill: #1a73e8;
+  stroke: #fff; /* surface ring */
+  stroke-width: 2;
+}
+
+.roll-line__cross {
+  stroke: #9aa0a6;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.roll-line__value {
+  font-size: 11px;
+  font-weight: 500;
+  fill: #202124;
+}
+
+/* ---------- ethnic mix: donut + legend ---------- */
+.donut {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.donut__chart {
+  flex: none;
+  width: 140px;
+  height: 140px;
+}
+
+.donut__slice {
+  stroke: #fff; /* 2px surface gap between slices */
+  stroke-width: 2;
+  transition: opacity 0.15s;
+}
+
+.donut__slice.is-faded,
+.donut__legend .is-faded {
+  opacity: 0.35;
+}
+
+.donut__centre-value {
+  font-size: 18px;
+  font-weight: 500;
+  fill: #202124;
+}
+
+.donut__centre-label {
+  font-size: 10px;
+  fill: #5f6368;
+}
+
+.donut__legend {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.donut__legend li {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.15s;
+}
+
+.donut__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.donut__value {
+  font-variant-numeric: tabular-nums;
+  color: #3c4043;
+}
+
+/* ---------- NCEA (two series: group = blue, all schools = grey) ---------- */
+.ncea-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0;
+  font-size: 12px;
+  color: #3c4043;
+}
+
+.ncea-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.ncea-swatch--group {
+  background: #1a73e8;
+}
+
+.ncea-swatch--all,
+.ncea-bars__fill--all {
+  background: #9aa0a6;
+}
+
+.ncea-bars {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ncea-bars li {
+  display: grid;
+  gap: 2px;
+}
+
+.ncea-bars__label {
+  font-size: 13px;
+}
+
+.ncea-bars__row {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- ranked facts: a number and its place among all schools ---------- */
+.rank-headline {
+  display: block;
+  font-weight: 600;
+}
+
+.rank-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.rank-bar__scale {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Low numbers on the left, high numbers on the right */
+.rank-bar__track {
+  position: relative;
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #1e8e3e, #f9ab00 50%, #d93025);
+}
+
+.rank-bar__track--highIsGood {
+  background: linear-gradient(to right, #d93025, #f9ab00 50%, #1e8e3e);
+}
+
+/* The school's own percent: blue fill on a light track, no good or bad */
+.percent-line {
+  display: block;
+}
+
+.percent-headline {
+  font-weight: 600;
+  color: #1967d2;
+}
+
+.percent-detail {
+  color: #5f6368;
+}
+
+.percent-bar {
+  display: block;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 4px;
+  background: #e8eaed;
+  overflow: hidden;
+}
+
+.percent-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #1967d2;
+}
+
+/* Rent: one bar with 0 in the middle; the fill grows from the middle */
+.diverging-bar {
+  position: relative;
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: #e8eaed;
+}
+
+.diverging-bar__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+}
+
+/* Fill: the bar colours; text: darker shades so it stays readable on white */
+.diverging-bar__fill--up {
+  background: #1e8e3e;
+}
+
+.diverging-bar__fill--down {
+  background: #d93025;
+}
+
+.rent-headline {
+  font-weight: 600;
+  color: #5f6368;
+}
+
+.rent-headline--up {
+  color: #137333;
+}
+
+.rent-headline--down {
+  color: #c5221f;
+}
+
+.diverging-bar__zero {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 2px;
+  height: 14px;
+  margin-left: -1px;
+  background: #5f6368;
+}
+
+/* The school: a dark tick with a white ring so it reads on every colour.
+   Its left edge moves 0 → 4px back, so it stays inside the bar at both ends. */
+.rank-bar__marker {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: #202124;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.rank-bar__ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #5f6368;
+}
+
+/* ---------- info icon with a hover / focus tooltip ---------- */
+.info-tip {
+  position: relative;
+  flex: none;
+}
+
+.info-tip__icon {
+  width: 18px;
+  height: 18px;
+  margin-top: -5px;
+  padding: 0;
+  border: 1.5px solid #5f6368;
+  border-radius: 50%;
+  background: #fff;
+  font:
+    italic 600 11px/1 Georgia,
+    serif;
+  color: #5f6368;
+  cursor: help;
+}
+
+.info-tip__icon:hover,
+.info-tip__icon:focus-visible {
+  border-color: #1a73e8;
+  color: #1a73e8;
+}
+
+.info-tip__text {
+  /* In document.body (a portal), placed by InfoTip.tsx, so the scrolling panel
+     can't cut it off. Above the map and Leaflet's controls (z-index up to 1000). */
+  position: fixed;
+  z-index: 2000;
+  display: block;
+  width: 280px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #3c4043;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+/* Three labels (left · 0 · right): equal side columns keep the middle one centred */
+.rank-bar__ends--three {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.rank-bar__ends--three > :last-child {
+  text-align: right;
+}
+
+/* ---------- suburb panel ---------- */
+/* A row whose content needs the full width (the ethnic mix donut) */
+.fact-row--wide {
+  display: block;
+}
+
+.fact-row--wide .fact-row__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.fact-row--wide .info-tip__icon {
+  margin-top: 0;
+}
+
+/* Own vs rent: one bar, owned (blue) then rented (light blue) */
+.split-bar {
+  display: flex;
+  gap: 2px; /* surface gap between the two parts */
+  height: 8px;
+  margin-top: 4px;
+}
+
+.split-bar__own {
+  border-radius: 4px 0 0 4px;
+  background: #1967d2;
+}
+
+.split-bar__rent {
+  flex: 1;
+  border-radius: 0 4px 4px 0;
+  background: #aecbfa;
+}
+
+/* Population: one row per age group (label, bar, percent) */
+.age-bars {
+  display: grid;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.age-bars__row {
+  display: grid;
+  grid-template-columns: 56px 1fr 32px;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #5f6368;
+}
+
+.age-bars__row .percent-bar {
+  margin-top: 0;
+}
+
+.age-bars__value {
+  text-align: right;
+  color: #202124;
+}
+
+.fact-row--wide .fact-row__link {
+  display: block;
+  margin-top: 6px;
+}

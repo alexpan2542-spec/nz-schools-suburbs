@@ -1,0 +1,81 @@
+/* Map markers (built by utils/markerIcon.ts): a round icon with a short text
+   under it. Schools are green, suburbs (rent) are blue. */
+
+/* Leaflet's wrapper: no box, no background */
+.map-marker-root {
+  background: none;
+  border: none;
+}
+
+.map-marker {
+  --marker-colour: #5f6368;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff;
+  border: 2px solid var(--marker-colour);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.map-marker--school {
+  --marker-colour: #188038; /* green; also the colour of a hovered school's zone */
+}
+
+.map-marker--suburb {
+  --marker-colour: #1a73e8;
+}
+
+.map-marker svg {
+  width: 62%;
+  height: 62%;
+  fill: var(--marker-colour);
+}
+
+.map-marker:hover {
+  transform: scale(1.12);
+}
+
+/* Clicked: filled with the colour, white picture, a dark ring */
+.map-marker.is-focused {
+  background: var(--marker-colour);
+  border: 3px solid #202124;
+}
+
+.map-marker.is-focused svg {
+  fill: #fff;
+}
+
+/* Zoomed out: a thinner ring */
+.map-marker.is-compact {
+  border-width: 1.5px;
+}
+
+/* The text under the icon: a small white pill, centred */
+.map-marker__label {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  padding: 0 5px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+
+  font:
+    600 11px/16px system-ui,
+    sans-serif;
+  color: #202124;
+  white-space: nowrap;
+  pointer-events: none; /* clicks on the text go to the map, not a half-hidden marker */
+}
+
+.map-marker--suburb .map-marker__label {
+  color: #174ea6; /* rent in dark blue, like the icon */
+}

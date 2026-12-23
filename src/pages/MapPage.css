@@ -1,0 +1,39 @@
+/* The app is the positioning box: the map fills it, panels float on top */
+.app {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The left column (like Google Maps): search card on top, result panel under it.
+   It floats over the map. It lets clicks through where it has no card, so the
+   map under an empty part of the column still works. */
+.side-column {
+  --side-width: 400px;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  bottom: 28px; /* above Leaflet's attribution line */
+  z-index: 1000; /* Leaflet uses z-index 400–1000; stay on top of the map */
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: var(--side-width);
+  pointer-events: none;
+}
+
+.side-column > * {
+  pointer-events: auto;
+}
+
+/* Phones: the column is the full width; the panel becomes a bottom sheet
+   (DetailPanel.css) */
+@media (max-width: 640px) {
+  .side-column {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+  }
+}

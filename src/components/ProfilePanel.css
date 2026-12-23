@@ -1,0 +1,194 @@
+/* Fixed: never moves while the project list scrolls; scrolls by itself if
+   it's taller than the window. On narrow screens it sits above the list.
+   (Sticky didn't work: it scrolls away once the short project list ends.) */
+.profile {
+  position: fixed;
+  top: 24px;
+  /* Same left edge as the centred page layout (ShowcasePage.css: 1320px wide) */
+  left: max(24px, (100vw - 1320px) / 2);
+  width: 320px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  box-sizing: border-box;
+  padding: 24px 20px;
+  background: #fff;
+  border: 1px solid #e8eaed;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #3c4043;
+}
+
+.profile::-webkit-scrollbar {
+  display: none;
+}
+
+.profile__intro {
+  text-align: center;
+}
+
+.profile__portrait {
+  display: block;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 4px #e6f4ea;
+}
+
+.profile__portrait.is-initials {
+  display: grid;
+  place-items: center;
+  background: #188038;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 600;
+}
+
+.profile__name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #202124;
+}
+
+.profile__headline {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #188038;
+}
+
+.profile__location {
+  margin: 2px 0 0;
+  color: #5f6368;
+}
+
+.profile__about {
+  margin: 16px 0 12px;
+  line-height: 1.5;
+}
+
+.profile__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile__links a {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid #dadce0;
+  border-radius: 999px;
+  font-weight: 500;
+  color: #1a73e8;
+  text-decoration: none;
+}
+
+.profile__links a:hover {
+  background: #f1f6fe;
+}
+
+.profile__section {
+  margin-top: 20px;
+}
+
+.profile__section h3 {
+  margin: 0 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e8eaed;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #5f6368;
+}
+
+/* Experience: a thin green line with a dot per job */
+.profile__timeline {
+  margin: 0;
+  padding: 0 0 0 14px;
+  list-style: none;
+  border-left: 2px solid #e6f4ea;
+}
+
+.profile__timeline li {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.profile__timeline li::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #188038;
+}
+
+.profile__plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile__plain li {
+  margin-bottom: 8px;
+}
+
+.profile__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.profile__row strong {
+  font-weight: 500;
+  color: #202124;
+}
+
+.profile__years {
+  flex-shrink: 0;
+  color: #5f6368;
+}
+
+.profile__place {
+  color: #5f6368;
+}
+
+.profile__note {
+  margin-top: 2px;
+  line-height: 1.4;
+  color: #5f6368;
+}
+
+.profile__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile__skills li {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e6f4ea;
+  font-size: 12px;
+  color: #137333;
+}
+
+@media (max-width: 900px) {
+  .profile {
+    position: static;
+    width: auto;
+    max-height: none;
+  }
+}

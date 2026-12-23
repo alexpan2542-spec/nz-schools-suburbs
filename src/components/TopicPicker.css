@@ -1,0 +1,76 @@
+.topic-picker {
+  display: flex;
+  flex-wrap: wrap; /* chips go to a second line on narrow screens */
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #dadce0;
+  border-radius: 16px;
+  background: #fff;
+  color: #3c4043;
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.chip:hover {
+  background: #f1f3f4;
+}
+
+.chip--checked {
+  background: #e8f0fe;
+  border-color: #e8f0fe;
+  color: #1967d2;
+}
+
+.chip--checked:hover {
+  background: #d2e3fc;
+}
+
+/* Keyboard focus: the checkbox is hidden, so show the ring on its chip */
+.chip:has(input:focus-visible),
+.chip--more:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.chip__tick {
+  width: 18px;
+  height: 18px;
+  margin-left: -4px;
+  fill: currentColor;
+}
+
+.chip--more {
+  color: #1a73e8;
+  border-style: dashed;
+}
+
+/* Hidden on screen, but still read by screen readers and reachable by keyboard */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,25 @@
+/* Small message at the bottom centre of the map about the picked school's zone */
+.zone-notice {
+  position: absolute;
+  bottom: 28px; /* above Leaflet's attribution line */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000; /* above the map */
+
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 8px 16px;
+
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-size: 13px;
+  color: #3c4043;
+  text-align: center;
+}
+
+.zone-notice a {
+  color: #1a73e8;
+}

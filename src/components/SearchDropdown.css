@@ -1,0 +1,134 @@
+/* The list hangs under the search bar and floats over the map */
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 1; /* above the rest of the card */
+
+  /* Tall enough for every row (3 places + 5 schools), so no scroll bar.
+     On a very short screen it can still scroll (mouse wheel, ↑/↓), but the
+     bar itself stays hidden. */
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox, and Chrome/Safari since 2024 */
+  padding: 8px 0;
+
+  background: #fff;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 12px rgba(32, 33, 36, 0.28),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Older Safari: hide the scroll bar */
+.search-dropdown::-webkit-scrollbar {
+  display: none;
+}
+
+/* "PLACES", "SCHOOLS": a small heading with a line under it */
+.search-dropdown__heading {
+  margin: 0 20px 4px;
+  padding: 10px 0 6px;
+  border-bottom: 1px solid #dadce0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #3c4043;
+}
+
+/* A little more space before the second group's heading */
+[role="group"] + [role="group"] .search-dropdown__heading {
+  margin-top: 8px;
+}
+
+.search-dropdown__option {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+
+.search-dropdown__option.is-active {
+  background: #f1f3f4;
+}
+
+.search-dropdown__name {
+  font-size: 15px;
+  color: #202124;
+}
+
+.search-dropdown__name strong {
+  font-weight: 600;
+}
+
+.search-dropdown__subtitle {
+  font-size: 13px;
+  color: #70757a;
+}
+
+.search-dropdown__message {
+  margin: 0;
+  padding: 8px 20px;
+  font-size: 14px;
+  color: #5f6368;
+}
+
+/* Small labels under the name: "Years 9–13", "Public", "Zoned" */
+.search-dropdown__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.search-dropdown__tag {
+  padding: 1px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #f1f3f4;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #5f6368;
+}
+
+/* Colours: light background + dark text of the same colour (readable, WCAG AA).
+   The text always says what it means, so colour is never the only clue. */
+
+/* Year range: neutral, outlined */
+.search-dropdown__tag[data-kind="years"] {
+  background: #fff;
+  border-color: #dadce0;
+  color: #3c4043;
+}
+
+/* Public / private */
+.search-dropdown__tag[data-kind="authority"][data-value="public"] {
+  background: #e6f4ea;
+  color: #137333; /* green */
+}
+.search-dropdown__tag[data-kind="authority"][data-value="state_integrated"] {
+  background: #e4f7fb;
+  color: #007b83; /* teal */
+}
+.search-dropdown__tag[data-kind="authority"][data-value="private"] {
+  background: #f3e8fd;
+  color: #8430ce; /* purple */
+}
+.search-dropdown__tag[data-kind="authority"][data-value="charter"] {
+  background: #fde7f3;
+  color: #b80672; /* pink */
+}
+
+/* Zone */
+.search-dropdown__tag[data-kind="zone"][data-value="zoned"] {
+  background: #e8f0fe;
+  color: #1967d2; /* blue, like the zone on the map */
+}
+.search-dropdown__tag[data-kind="zone"][data-value="written_only"] {
+  background: #fef7e0;
+  color: #b06000; /* amber: check the school's website */
+}
+/* no_zone keeps the default grey: open enrolment, nothing to check */
