@@ -1,0 +1,60 @@
+/* The <dialog> itself has no padding, so a click on its padding can't be
+   mistaken for a backdrop click: all content is inside .dialog__body. */
+.dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  color: #202124;
+}
+
+.dialog::backdrop {
+  background: rgba(32, 33, 36, 0.45);
+}
+
+.dialog__body {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 14px 24px;
+  border-bottom: 1px solid #dadce0;
+}
+
+.dialog__header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.dialog__close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #5f6368;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.dialog__close:hover {
+  background: #f1f3f4;
+}
+
+.dialog__close:focus-visible {
+  outline: 2px solid #1a73e8;
+}
+
+/* Only the content scrolls; the header stays */
+.dialog__content {
+  overflow-y: auto;
+  padding: 8px 24px 24px;
+}

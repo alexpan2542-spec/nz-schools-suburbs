@@ -1,4 +1,5 @@
-import { HOUSE_ICON_PATH, SCHOOL_ICON_PATH } from "../constants/icons";
+import Icon from "../icons/Icon";
+import type { IconName } from "../icons/iconShapes";
 import type { Project } from "../types/projects";
 
 type ProjectPreviewProps = { project: Project };
@@ -52,21 +53,21 @@ export default function ProjectPreview({ project }: ProjectPreviewProps) {
         x={175}
         y={85}
         colour="#188038"
-        icon={SCHOOL_ICON_PATH}
+        icon="school"
         label="Y1–8"
       />
       <Marker
         x={80}
         y={70}
         colour="#1a73e8"
-        icon={HOUSE_ICON_PATH}
+        icon="rent"
         label="$620"
       />
       <Marker
         x={250}
         y={100}
         colour="#1a73e8"
-        icon={HOUSE_ICON_PATH}
+        icon="rent"
         label="$590"
       />
     </svg>
@@ -77,7 +78,7 @@ type MarkerProps = {
   x: number;
   y: number;
   colour: string;
-  icon: string;
+  icon: IconName;
   label: string;
 };
 
@@ -86,7 +87,10 @@ function Marker({ x, y, colour, icon, label }: MarkerProps) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <circle r="14" fill="#fff" stroke={colour} strokeWidth="2" />
-      <path d={icon} fill={colour} transform="translate(-9 -9) scale(0.75)" />
+      {/* The app's line icon, 18 px, centred in the circle */}
+      <g transform="translate(-9 -9)" color={colour}>
+        <Icon name={icon} size={18} strokeWidth={2.1} />
+      </g>
       <rect
         x="-21"
         y="18"

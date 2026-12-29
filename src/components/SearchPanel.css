@@ -24,3 +24,11 @@
   font-weight: 500;
   color: #202124;
 }
+
+/* Phones: the account button sits at the right end of the title line */
+@media (max-width: 640px) {
+  .search-panel__title {
+    padding-right: 40px;
+  }
+}
+

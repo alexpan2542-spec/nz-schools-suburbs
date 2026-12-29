@@ -31,10 +31,12 @@
   --marker-colour: #1a73e8;
 }
 
+/* A line icon (icons/iconSvg.ts) drawn in currentColor */
 .map-marker svg {
-  width: 62%;
-  height: 62%;
-  fill: var(--marker-colour);
+  width: 70%;
+  height: 70%;
+  fill: none;
+  color: var(--marker-colour);
 }
 
 .map-marker:hover {
@@ -48,7 +50,7 @@
 }
 
 .map-marker.is-focused svg {
-  fill: #fff;
+  color: #fff;
 }
 
 /* Zoomed out: a thinner ring */

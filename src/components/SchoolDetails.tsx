@@ -20,6 +20,7 @@ import EnrolDetail from "./EnrolDetail";
 import EthnicityDonut from "./EthnicityDonut";
 import FactDetail from "./FactDetail";
 import FactRow from "./FactRow";
+import Icon from "../icons/Icon";
 import PercentFact from "./PercentFact";
 import RentFact from "./RentFact";
 import RankedFact from "./RankedFact";
@@ -181,6 +182,7 @@ function FactRows({ school, data, onOpen }: FactRowsProps) {
         {community.eqi && (
           <FactRow
             label="Equity Index"
+            icon="equity"
             value={
               <RankedFact
                 headline={`${community.eqi.value} · better than ${community.eqi.schools_with_more_barriers_percent}%`}
@@ -195,11 +197,13 @@ function FactRows({ school, data, onOpen }: FactRowsProps) {
         )}
         {/* Private schools get no Equity Index: say why instead of hiding the row */}
         {!community.eqi && isPrivate && (
-          <FactRow label="Equity Index" value="This is a private school" />
+          <FactRow label="Equity Index"
+            icon="equity" value="This is a private school" />
         )}
         {area && area.roll_per_child !== null && (
           <FactRow
             label="Students vs local children"
+            icon="compare"
             value={
               <PercentFact
                 percent={area.roll_per_child * 100}
@@ -213,6 +217,7 @@ function FactRows({ school, data, onOpen }: FactRowsProps) {
         {community.asian_percent !== null && (
           <FactRow
             label="Asian students"
+            icon="ethnicity"
             value={
               <PercentFact
                 percent={community.asian_percent}
@@ -227,6 +232,7 @@ function FactRows({ school, data, onOpen }: FactRowsProps) {
         {area && area.median_household_income !== null && (
           <FactRow
             label="Household income"
+            icon="income"
             value={
               area.household_income_higher_than_percent === null ? (
                 `$${area.median_household_income.toLocaleString("en-NZ")} a year`
@@ -247,6 +253,7 @@ function FactRows({ school, data, onOpen }: FactRowsProps) {
         {rent_premium && (
           <FactRow
             label="3-bed rent, inside vs outside"
+            icon="bed"
             value={
               rent_premium.enough_data && rent_premium.percent !== null ? (
                 <RentFact premium={rent_premium} />
@@ -259,6 +266,7 @@ function FactRows({ school, data, onOpen }: FactRowsProps) {
         )}
         <FactRow
           label="How to enrol"
+            icon="enrol"
           value={ENROL_SUMMARY[enrolKind(school)]}
           linkText="How it works"
           onOpen={() => onOpen("enrol")}
@@ -269,6 +277,7 @@ function FactRows({ school, data, onOpen }: FactRowsProps) {
       <ul className="fact-rows">
         <FactRow
           label="Students"
+            icon="students"
           value={studentsSummary(community, rolls)}
           linkText="More"
           onOpen={() => onOpen("students")}
@@ -276,7 +285,10 @@ function FactRows({ school, data, onOpen }: FactRowsProps) {
         {community.ethnicity.length > 0 && (
           // The donut needs the full width, so the label sits above it
           <li className="fact-row fact-row--wide">
-            <span className="fact-row__label">Ethnic mix</span>
+            <span className="fact-row__label">
+              <Icon name="ethnicity" size={18} className="fact-row__icon" />
+              Ethnic mix
+            </span>
             <EthnicityDonut shares={community.ethnicity} />
             <button
               type="button"
@@ -290,6 +302,7 @@ function FactRows({ school, data, onOpen }: FactRowsProps) {
         {community.donations && (
           <FactRow
             label="Donations"
+            icon="donations"
             value={DONATIONS_SHORT[community.donations]}
             linkText="More"
             onOpen={() => onOpen("donations")}
@@ -298,6 +311,7 @@ function FactRows({ school, data, onOpen }: FactRowsProps) {
         {ncea && (
           <FactRow
             label="NCEA"
+            icon="ncea"
             value="Results of similar schools"
             linkText="See results"
             onOpen={() => onOpen("ncea")}
@@ -309,6 +323,7 @@ function FactRows({ school, data, onOpen }: FactRowsProps) {
       <ul className="fact-rows">
         <FactRow
           label="Zone"
+            icon="zone"
           value={ZONE_LABELS[school.zone_status]}
           linkText="Details"
           onOpen={() => onOpen("zone")}
@@ -402,13 +417,19 @@ function Contact({ school }: { school: SchoolDetail }) {
       <dl className="details__facts">
         {address && (
           <>
-            <dt>Address</dt>
+            <dt>
+              <Icon name="address" size={18} className="details__fact-icon" />
+              Address
+            </dt>
             <dd>{address}</dd>
           </>
         )}
         {school.phone && (
           <>
-            <dt>Phone</dt>
+            <dt>
+              <Icon name="phone" size={18} className="details__fact-icon" />
+              Phone
+            </dt>
             <dd>
               <a href={`tel:${school.phone}`}>{school.phone}</a>
             </dd>
@@ -416,7 +437,10 @@ function Contact({ school }: { school: SchoolDetail }) {
         )}
         {school.email && (
           <>
-            <dt>Email</dt>
+            <dt>
+              <Icon name="email" size={18} className="details__fact-icon" />
+              Email
+            </dt>
             <dd>
               <a href={`mailto:${school.email}`}>{school.email}</a>
             </dd>
@@ -424,7 +448,10 @@ function Contact({ school }: { school: SchoolDetail }) {
         )}
         {school.website && (
           <>
-            <dt>Website</dt>
+            <dt>
+              <Icon name="website" size={18} className="details__fact-icon" />
+              Website
+            </dt>
             <dd>
               <a
                 href={websiteHref(school.website)}

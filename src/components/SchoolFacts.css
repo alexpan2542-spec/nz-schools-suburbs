@@ -15,7 +15,7 @@
 
 .fact-row {
   display: grid;
-  grid-template-columns: 104px 1fr;
+  grid-template-columns: 128px 1fr;
   gap: 0 12px;
   padding: 8px 0;
   border-bottom: 1px solid #f1f3f4;
@@ -26,9 +26,19 @@
   border-bottom: none;
 }
 
+/* The icon, then the label text (which can wrap under itself, not the icon) */
 .fact-row__label {
   grid-row: span 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
   color: #5f6368;
+}
+
+.fact-row__icon {
+  flex: none;
+  margin-top: 1px;
+  color: #188038; /* the app's green, like the school markers */
 }
 
 .fact-row__value {
@@ -556,24 +566,24 @@
   flex: none;
 }
 
+/* The (i): the app's info icon (Icon.tsx), on a round button */
 .info-tip__icon {
-  width: 18px;
-  height: 18px;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
   margin-top: -5px;
   padding: 0;
-  border: 1.5px solid #5f6368;
+  border: none;
   border-radius: 50%;
-  background: #fff;
-  font:
-    italic 600 11px/1 Georgia,
-    serif;
+  background: none;
+  vertical-align: middle;
   color: #5f6368;
   cursor: help;
 }
 
 .info-tip__icon:hover,
 .info-tip__icon:focus-visible {
-  border-color: #1a73e8;
   color: #1a73e8;
 }
 

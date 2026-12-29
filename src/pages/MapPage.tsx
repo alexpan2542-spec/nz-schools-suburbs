@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AccountButton from "../components/AccountButton";
 import "./MapPage.css";
 import DetailPanel from "../components/DetailPanel";
 import MapView from "../components/MapView";
@@ -96,6 +97,11 @@ export default function MapPage() {
             )}
           </DetailPanel>
         )}
+      </div>
+
+      {/* Signed out: Google's sign-in button; signed in: the user's photo */}
+      <div className="map-account">
+        <AccountButton />
       </div>
     </div>
   );

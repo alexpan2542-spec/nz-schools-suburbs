@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Icon from "../icons/Icon";
 import "./DetailPanel.css";
 
 type DetailPanelProps = {
@@ -26,7 +27,7 @@ export default function DetailPanel({
         onClick={onClose}
         aria-label="Close"
       >
-        ✕
+        <Icon name="close" size={20} />
       </button>
       <div className="detail-panel__body">{children}</div>
     </aside>

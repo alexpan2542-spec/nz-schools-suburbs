@@ -1,0 +1,31 @@
+# Checks every push to main and every pull request: lint (oxlint), then the
+# type check + production build (npm run build = tsc -b && vite build).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch cancels the run still going
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26 # the same as on the Mac
+          cache: npm
+      # Installs exactly what package-lock.json says
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

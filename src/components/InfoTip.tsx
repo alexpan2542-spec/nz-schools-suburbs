@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Icon from "../icons/Icon";
 
 type InfoTipProps = {
   info: string;
@@ -76,7 +77,7 @@ export default function InfoTip({ info, label }: InfoTipProps) {
         onBlur={hide}
         onKeyDown={(e) => e.key === "Escape" && hide()}
       >
-        i
+        <Icon name="info" size={18} />
       </button>
       {open &&
         createPortal(

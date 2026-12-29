@@ -68,10 +68,11 @@
   outline-offset: -2px;
 }
 
+/* Line icons (Icon.tsx): no fill */
 .search-bar__button svg {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
+  width: 22px;
+  height: 22px;
+  fill: none;
 }
 
 /* Wraps the bar and its dropdown, so the dropdown can be placed right under the bar */

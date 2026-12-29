@@ -1,5 +1,6 @@
 import L from "leaflet";
-import { HOUSE_ICON_PATH, SCHOOL_ICON_PATH } from "../constants/icons";
+import { iconSvg } from "../icons/iconSvg";
+import type { IconName } from "../icons/iconShapes";
 import { escapeHtml } from "./escapeHtml";
 
 export type MarkerKind = "school" | "suburb";
@@ -14,9 +15,10 @@ type MarkerIconOptions = {
   compact: boolean;
 };
 
-const ICON_PATHS: Record<MarkerKind, string> = {
-  school: SCHOOL_ICON_PATH,
-  suburb: HOUSE_ICON_PATH,
+// The app's line icons (icons/iconShapes.ts): the same pictures as in the search list
+const ICONS: Record<MarkerKind, IconName> = {
+  school: "school",
+  suburb: "rent",
 };
 
 /** Diameter of the round icon, in pixels */
@@ -57,7 +59,7 @@ export function makeMarkerIcon(options: MarkerIconOptions): L.DivIcon {
     className: "map-marker-root",
     html: `
       <div class="${classes}" style="width:${size}px;height:${size}px">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATHS[kind]}"/></svg>
+        ${iconSvg(ICONS[kind], compact ? 2.4 : 2.1)}
         ${label ? `<span class="map-marker__label">${escapeHtml(label)}</span>` : ""}
       </div>`,
     iconSize: [size, size],

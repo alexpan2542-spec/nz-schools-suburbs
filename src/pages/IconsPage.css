@@ -1,0 +1,249 @@
+/* TEMPORARY: the icon design page (/icons). Delete with IconsPage.tsx. */
+.icons-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  color: #202124;
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+#root:has(.icons-page) {
+  overflow-y: auto;
+}
+
+.icons-page h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.icons-page h2 {
+  margin: 40px 0 8px;
+  font-size: 19px;
+}
+
+.icons-page h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.icons-page__intro,
+.icons-page__hint {
+  margin: 0 0 12px;
+  color: #5f6368;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- 1–2. markers ---------- */
+.icons-page__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.icons-page__option {
+  padding: 14px;
+  border: 1px solid #dadce0;
+  border-radius: 12px;
+}
+
+.icons-page__option p {
+  margin: 0 0 10px;
+  min-height: 40px;
+  color: #5f6368;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.icons-page__option-id {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #e8f0fe;
+  color: #174ea6;
+  text-align: center;
+}
+
+/* A strip coloured like the street map, so markers look as they will */
+.icons-page__map {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  min-height: 74px;
+  padding: 16px 14px 8px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, transparent 48%, #fff 48% 52%, transparent 52%),
+    #eef0ea;
+}
+
+.icons-page__marker-slot {
+  display: inline-flex;
+  width: 36px;
+  height: 50px;
+  justify-content: center;
+}
+
+/* Line icons inside the real marker CSS (which fills its svg) */
+.icons-page .map-marker svg.line-icon {
+  width: 70%;
+  height: 70%;
+  fill: none;
+  color: var(--marker-colour);
+}
+
+.icons-page .map-marker.is-focused svg.line-icon {
+  color: #fff;
+}
+
+/* ---------- 3. search list ---------- */
+.icons-page__dropdown {
+  max-width: 380px;
+  padding: 6px 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.icons-page__dropdown-heading {
+  margin: 6px 16px 2px;
+  color: #5f6368;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.icons-page__dropdown-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 16px;
+}
+
+.icons-page__dropdown-row:hover {
+  background: #f1f3f4;
+}
+
+.icons-page__dropdown-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.icons-page__dropdown-name {
+  display: block;
+  font-size: 14px;
+}
+
+.icons-page__dropdown-subtitle {
+  display: block;
+  color: #5f6368;
+  font-size: 12px;
+}
+
+/* ---------- 4. fact rows ---------- */
+.icons-page__panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.icons-page__panel {
+  padding: 14px 16px;
+  border: 1px solid #dadce0;
+  border-radius: 12px;
+}
+
+.icons-page__panel ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icons-page__panel li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid #f1f3f4;
+}
+
+.icons-page__fact-icon {
+  grid-row: span 2;
+  display: inline-flex;
+  padding-top: 1px;
+  color: #188038;
+}
+
+.icons-page__fact-label {
+  color: #5f6368;
+  font-size: 12px;
+}
+
+.icons-page__fact-value {
+  font-size: 14px;
+}
+
+/* ---------- 5. whole set ---------- */
+.icons-page__group {
+  margin-top: 20px;
+}
+
+.icons-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.icons-page__cell {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #dadce0;
+  border-radius: 10px;
+}
+
+.icons-page__sizes {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 8px;
+  color: #202124;
+}
+
+.icons-page__cell figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.icons-page__cell code {
+  color: #5f6368;
+  font-size: 12px;
+}
+
+.icons-page__cell figcaption span {
+  color: #5f6368;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* School icon choices: the search row and the sizes under the map strip */
+.school-choice__row {
+  margin-top: 10px;
+  padding: 6px 4px;
+}
+
+.school-choice__sizes {
+  margin: 8px 4px 0;
+}
+
+/* The design icons inside the real markers: line icons, not filled */
+.icons-page .map-marker svg {
+  fill: none;
+}

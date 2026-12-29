@@ -43,11 +43,36 @@
   margin-top: 8px;
 }
 
+/* One row: the icon, then the text (name, subtitle, tags) */
 .search-dropdown__option {
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
   padding: 8px 20px;
   cursor: pointer;
+}
+
+.search-dropdown__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Lined up with the name (the first line of the text) */
+.search-dropdown__icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 1px;
+  color: #5f6368; /* cities and recent searches: grey */
+}
+
+/* The same colours as the map markers */
+.search-dropdown__icon--school {
+  color: #188038;
+}
+
+.search-dropdown__icon--suburb {
+  color: #1a73e8;
 }
 
 .search-dropdown__option.is-active {
@@ -132,3 +157,63 @@
   color: #b06000; /* amber: check the school's website */
 }
 /* no_zone keeps the default grey: open enrolment, nothing to check */
+
+/* ---------- Recent searches (signed in, nothing typed) ---------- */
+
+/* "RECENT SEARCHES ……… Clear" */
+.search-dropdown__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.search-dropdown__clear {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #1a73e8;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.search-dropdown__clear:hover {
+  text-decoration: underline;
+}
+
+/* Room on the right for the × */
+.search-dropdown__option.is-recent {
+  position: relative;
+  padding-right: 48px;
+}
+
+/* × at the right of a recent row: shown on hover or when highlighted */
+.search-dropdown__remove {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  display: grid;
+  place-items: center;
+  color: #5f6368;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.search-dropdown__option.is-active .search-dropdown__remove,
+.search-dropdown__remove:focus-visible {
+  opacity: 1;
+}
+
+.search-dropdown__remove:hover {
+  background: #e8eaed;
+  color: #202124;
+}

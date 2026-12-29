@@ -1,8 +1,25 @@
 import { useEffect } from "react";
 import { LISTBOX_ID, optionId } from "../constants/searchIds";
 import { splitMatch } from "../utils/splitMatch";
-import type { DropdownGroup, SearchResult } from "../types/search";
+import Icon from "../icons/Icon";
+import type { IconName } from "../icons/iconShapes";
+import type { DropdownGroup, SearchGroupType, SearchResult } from "../types/search";
 import "./SearchDropdown.css";
+
+// The icon in front of each suggestion: the same pictures as the map markers
+const TYPE_ICONS: Record<SearchGroupType, IconName> = {
+  city: "city",
+  suburb: "rent",
+  school: "school",
+};
+
+// The "city" group holds cities and districts (and the Chatham Islands).
+// Cities are named "... City", except Auckland; the rest get the district icon.
+function iconFor(item: SearchResult): IconName {
+  if (item.type !== "city") return TYPE_ICONS[item.type];
+  const isCity = item.name.endsWith(" City") || item.name === "Auckland";
+  return isCity ? "city" : "district";
+}
 
 type SearchDropdownProps = {
   groups: DropdownGroup[];
@@ -13,6 +30,9 @@ type SearchDropdownProps = {
   message: string | null;
   onSelect: (result: SearchResult) => void;
   onHover: (index: number) => void;
+  /** Recent searches only: remove one row / the whole group */
+  onRemove: (result: SearchResult) => void;
+  onClearRecent: () => void;
 };
 
 export default function SearchDropdown({
@@ -22,6 +42,8 @@ export default function SearchDropdown({
   message,
   onSelect,
   onHover,
+  onRemove,
+  onClearRecent,
 }: SearchDropdownProps) {
   // Keep the highlighted option visible when ↑/↓ moves it out of the scroll area
   useEffect(() => {
@@ -63,6 +85,17 @@ export default function SearchDropdown({
                 className="search-dropdown__heading"
               >
                 {group.label}
+                {group.recent && (
+                  <button
+                    type="button"
+                    className="search-dropdown__clear"
+                    // Not in the Tab order: the list is used with ↑/↓ from the input
+                    tabIndex={-1}
+                    onClick={onClearRecent}
+                  >
+                    Clear
+                  </button>
+                )}
               </div>
 
               {group.items.map((item, i) => {
@@ -76,10 +109,16 @@ export default function SearchDropdown({
                     id={optionId(index)}
                     role="option"
                     aria-selected={active}
-                    className={`search-dropdown__option${active ? " is-active" : ""}`}
+                    className={`search-dropdown__option${active ? " is-active" : ""}${group.recent ? " is-recent" : ""}`}
                     onMouseEnter={() => onHover(index)}
                     onClick={() => onSelect(item)}
                   >
+                    <span
+                      className={`search-dropdown__icon search-dropdown__icon--${group.recent ? "recent" : item.type}`}
+                    >
+                      <Icon name={group.recent ? "recent" : iconFor(item)} size={20} />
+                    </span>
+                    <span className="search-dropdown__text">
                     <span className="search-dropdown__name">
                       {before}
                       <strong>{match}</strong>
@@ -89,6 +128,22 @@ export default function SearchDropdown({
                       <span className="search-dropdown__subtitle">
                         {item.subtitle}
                       </span>
+                    )}
+                    {group.recent && (
+                      <button
+                        type="button"
+                        className="search-dropdown__remove"
+                        // Mouse only; keyboard users press Delete on the row
+                        tabIndex={-1}
+                        aria-label={`Remove ${item.name} from recent searches`}
+                        title="Remove"
+                        onClick={(event) => {
+                          event.stopPropagation(); // don't open the item
+                          onRemove(item);
+                        }}
+                      >
+                        <Icon name="close" size={16} />
+                      </button>
                     )}
                     {item.tags.length > 0 && (
                       <span className="search-dropdown__tags">
@@ -105,6 +160,7 @@ export default function SearchDropdown({
                         ))}
                       </span>
                     )}
+                    </span>
                   </div>
                 );
               })}

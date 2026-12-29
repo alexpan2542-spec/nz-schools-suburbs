@@ -11,6 +11,7 @@ import {
 } from "../utils/suburbFacts";
 import EthnicityDonut from "./EthnicityDonut";
 import FactRow from "./FactRow";
+import Icon from "../icons/Icon";
 import InfoTip from "./InfoTip";
 import PercentFact from "./PercentFact";
 import RankedFact from "./RankedFact";
@@ -39,6 +40,7 @@ export default function SuburbFacts({ profile }: { profile: SuburbProfile }) {
         {income && p.household_income_higher_than_percent !== null && (
           <FactRow
             label="Household income"
+            icon="income"
             value={
               <RankedFact
                 headline={`${income} · higher than ${p.household_income_higher_than_percent}%`}
@@ -54,12 +56,14 @@ export default function SuburbFacts({ profile }: { profile: SuburbProfile }) {
         {p.age_groups.length > 0 && (
           <FactRow
             label="Population"
+            icon="population"
             value={<AgeGroups people={p.residents} groups={p.age_groups} />}
           />
         )}
         {p.degree_percent !== null && (
           <FactRow
             label="Education"
+            icon="education"
             value={
               <PercentFact
                 percent={p.degree_percent}
@@ -73,6 +77,7 @@ export default function SuburbFacts({ profile }: { profile: SuburbProfile }) {
         {p.ethnicity.length > 0 && (
           <li className="fact-row fact-row--wide">
             <span className="fact-row__label">
+              <Icon name="ethnicity" size={18} className="fact-row__icon" />
               Ethnic mix{" "}
               <InfoTip
                 info={SUBURB_ETHNICITY_INFO}
@@ -93,12 +98,14 @@ export default function SuburbFacts({ profile }: { profile: SuburbProfile }) {
         {p.owned_percent !== null && (
           <FactRow
             label="Own vs rent"
+            icon="own-rent"
             value={<OwnRent owned={p.owned_percent} />}
           />
         )}
         {p.born_overseas_percent !== null && (
           <FactRow
             label="Born overseas"
+            icon="born-overseas"
             value={
               <PercentFact
                 percent={p.born_overseas_percent}
@@ -112,6 +119,7 @@ export default function SuburbFacts({ profile }: { profile: SuburbProfile }) {
         {p.recent_arrivals_percent !== null && (
           <FactRow
             label="New arrivals"
+            icon="new-arrivals"
             value={
               <PercentFact
                 percent={p.recent_arrivals_percent}
@@ -125,6 +133,7 @@ export default function SuburbFacts({ profile }: { profile: SuburbProfile }) {
         {p.crowded_percent !== null && (
           <FactRow
             label="Crowded homes"
+            icon="crowded"
             value={
               <PercentFact
                 percent={p.crowded_percent}

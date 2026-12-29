@@ -53,6 +53,8 @@ export type DropdownGroup = {
   key: string;
   label: string;
   items: SearchResult[];
+  /** The signed-in user's recent searches: rows can be removed, the group cleared */
+  recent?: boolean;
 };
 
 /** The whole answer of /api/search-index. */

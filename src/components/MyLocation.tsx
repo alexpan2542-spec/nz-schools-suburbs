@@ -4,7 +4,7 @@ import { Circle, CircleMarker, Pane, useMap } from "react-leaflet";
 import L from "leaflet";
 import "./MyLocation.css";
 import { useGeolocation } from "../hooks/useGeolocation";
-import { MY_LOCATION_ICON_PATH } from "../constants/icons";
+import Icon from "../icons/Icon";
 import {
   AUCKLAND,
   AUCKLAND_ZOOM,
@@ -216,9 +216,7 @@ function LocateButton({ status, message, onClick }: LocateButtonProps) {
         title={label}
         aria-label={label}
       >
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-          <path d={MY_LOCATION_ICON_PATH} fill="currentColor" />
-        </svg>
+        <Icon name="my-location" size={18} strokeWidth={2} />
       </button>
       {message && (
         <p className="locate-control__message" role="status">

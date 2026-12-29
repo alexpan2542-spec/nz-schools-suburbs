@@ -1,0 +1,154 @@
+/* The account button (AccountButton.tsx). Where it sits is up to the parent
+   (MapPage.css: top right of the map). Same design as KiwiTrail, in this app's
+   blue. */
+.account {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 32px;
+  min-height: 32px;
+}
+
+.account--placeholder {
+  width: 32px;
+  height: 32px;
+}
+
+.account__button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.2),
+    0 1px 2px rgba(0, 0, 0, 0.1); /* stands out on the map */
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.account__button:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.account__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.account__initial {
+  color: #1a73e8;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* Under the photo, right-aligned with it (like Google's own menu) */
+.account__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1100;
+  min-width: 252px;
+  max-width: 280px;
+  padding: 12px 0 6px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.2),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+  color: #202124;
+}
+
+.account__name,
+.account__email {
+  margin: 0;
+  padding: 0 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account__name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.account__email {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #5f6368;
+}
+
+.account__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: none;
+  border-top: 1px solid #dadce0;
+  background: none;
+  color: #202124;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Sign out: right under About, with its own line between them */
+.account__item + .account__item {
+  margin-top: 0;
+}
+
+.account__item svg {
+  color: #5f6368;
+}
+
+.account__item:hover,
+.account__item:focus-visible {
+  background: #f1f3f4;
+  outline: none;
+}
+
+
+/* Signed out: a grey person icon on the white circle */
+.account__button--signed-out {
+  color: #5f6368;
+}
+
+.account__button--signed-out:hover {
+  color: #202124;
+}
+
+/* Signed out: a short line and Google's own button */
+.account__sign-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px 2px;
+}
+
+.account__hint {
+  margin: 0;
+  color: #5f6368;
+  font-size: 13px;
+  text-align: center;
+}
+
+.account__google {
+  min-height: 44px; /* Google's large button, so the menu doesn't jump */
+}
+
+.account__failed {
+  margin: 0;
+  color: #c5221f;
+  font-size: 12px;
+  text-align: center;
+}
