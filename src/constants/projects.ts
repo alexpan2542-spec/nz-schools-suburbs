@@ -25,7 +25,7 @@ export const PROJECTS: Project[] = [
       "Python ETL",
     ],
     status: "live",
-    image: null,
+    image: "/projects/schools-suburbs.jpg",
     appUrl: "/schools-suburbs",
     githubUrl: "https://github.com/alexpan2542-spec/nz-schools-suburbs",
   },

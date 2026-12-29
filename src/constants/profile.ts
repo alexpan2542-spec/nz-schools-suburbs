@@ -12,7 +12,6 @@ export const PROFILE: Profile = {
     "at a satellite technology company. Master of IT, University of Waikato. " +
     "I turn messy systems into simple, reliable ones.",
   links: [
-    { label: "GitHub", href: "https://github.com/alexpan2542-spec" },
     {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/alex-pan-71b6533a4/",
