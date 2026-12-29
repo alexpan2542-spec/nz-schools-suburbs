@@ -24,35 +24,36 @@ export const PROJECTS: Project[] = [
       "PostgreSQL + PostGIS",
       "Python ETL",
     ],
-    status: "building",
+    status: "live",
     image: null,
     appUrl: "/schools-suburbs",
-    // The repo is private until the README is ready
-    githubUrl: null,
+    githubUrl: "https://github.com/alexpan2542-spec/nz-schools-suburbs",
   },
   {
     id: "kiwitrail",
     name: "KiwiTrail",
     tagline: "Find tracks, huts and campsites across NZ",
     summary:
-      "Discover outdoor places from DOC open data. Search by region, read track details, " +
-      "and see elevation profiles built from the NZ 8 m DEM.",
+      "Discover outdoor places from DOC open data on one map. Search as you type, " +
+      "filter, read each place's details with credited photos, and see a track in 3D.",
     features: [
-      "DOC tracks, huts and campsites, searchable by region",
-      "Elevation profiles from the NZ 8 m DEM",
-      "Links to MetService forecasts and Google Maps directions",
+      "1,349 tracks, 929 huts and 312 campsites, clustered on the map",
+      "Typo-tolerant search over 45,000 NZ place names",
+      "Sign in with Google to save, like and comment",
     ],
     tech: [
       "React",
+      "TypeScript",
+      "Leaflet",
+      "MapLibre GL",
       "FastAPI",
       "PostgreSQL + PostGIS",
       "Docker",
-      "DigitalOcean",
-      "Vercel",
+      "GitHub Actions",
     ],
     status: "live",
-    image: "/projects/kiwitrail.png",
+    image: "/projects/kiwitrail.jpg",
     appUrl: "https://kiwitrail.vercel.app/",
-    githubUrl: "https://github.com/alexpan2542-spec/kiwitrail",
+    githubUrl: "https://github.com/alexpan2542-spec/kiwitrail-frontend",
   },
 ];

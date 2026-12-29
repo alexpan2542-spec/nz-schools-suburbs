@@ -1,32 +1,89 @@
-# React + TypeScript + Vite
+# NZ Schools & Suburbs
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A map for families who are new to New Zealand: compare schools, school zones, rent and
+suburb facts in one place.
 
-Currently, two official plugins are available:
+**Live:** https://nz-schools-suburbs.vercel.app ·
+**API:** [nz-data-backend](https://github.com/alexpan2542-spec/nz-data-backend)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[![CI](https://github.com/alexpan2542-spec/nz-schools-suburbs/actions/workflows/ci.yml/badge.svg)](https://github.com/alexpan2542-spec/nz-schools-suburbs/actions/workflows/ci.yml)
 
-## React Compiler
+![NZ Schools & Suburbs: Hillcrest High School's facts, school markers and typical rents in Hamilton](docs/screenshot.jpg)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Why
 
-## Expanding the Oxlint configuration
+New families usually ask three things at once: *which schools can my children go to,
+what are they like, and what does it cost to live near them?* The answers sit on
+different government websites. This app puts them on one map.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## What it does
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- **Schools on the map:** about 2,560 open schools, labelled with the years they teach,
+  with quick filters for primary, intermediate and high schools, and each school's
+  **enrolment zone** (about 1,300 schools have one).
+- **School facts:** Equity Index, roll over the years, ethnic mix, NCEA results, ERO
+  report links, and how many local children attend. Every number has a short
+  "how we got this" note.
+- **Suburbs:** typical weekly rent (by number of bedrooms), and census facts such as
+  population, household income, people born overseas and new arrivals.
+- **One search box** for cities, about 2,160 suburbs and schools.
+- **Sign in with Google** to keep your recent searches (built; not switched on on the
+  live site yet).
+
+## Tech
+
+React 19 · TypeScript · Vite · React Router · Leaflet (react-leaflet) · oxlint ·
+GitHub Actions (lint + build) · Vercel
+
+The backend is a separate repo, [nz-data-backend](https://github.com/alexpan2542-spec/nz-data-backend)
+(FastAPI, PostgreSQL + PostGIS, Docker), shared with my other app,
+[KiwiTrail](https://github.com/alexpan2542-spec/kiwitrail-frontend).
+
+## How it works
+
+```
+Browser ──> Vercel (this React app)
+              │  /api/*  (rewrite in vercel.json)
+              v
+            api.kiwitrail.com ──> FastAPI ──> PostgreSQL + PostGIS
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The data is imported and joined in the backend (for example, rent by Statistical
+Area 2, and census numbers summed up to suburbs and school zones), so the app only
+asks for what one screen needs. The app calls relative URLs (`/api/...`): Vite's proxy
+sends them to the local API in development, and a Vercel rewrite sends them to the live
+API.
+
+The home page (`/`) is a small portfolio page that links my projects; the app itself
+is at `/schools-suburbs`.
+
+## Run it locally
+
+You need Node 26 and the backend running on port 8001 (see its README).
+
+```bash
+npm install
+cp .env.example .env.local   # optional: a Google client ID for sign-in
+npm run dev                  # http://localhost:5173/schools-suburbs
+```
+
+Checks (the same as CI): `npm run lint` and `npm run build`.
+
+## Data and credits
+
+| Source | What |
+|---|---|
+| [Ministry of Education](https://www.educationcounts.govt.nz) | school directory, enrolment zones, school rolls, Equity Index groups |
+| [NZQA](https://www.nzqa.govt.nz) | NCEA results |
+| [Education Review Office](https://www.ero.govt.nz) | links to school reports |
+| [Stats NZ](https://www.stats.govt.nz) | 2023 Census, suburb and area boundaries |
+| [MBIE Tenancy Services](https://www.tenancy.govt.nz) | rental bond data (typical rents) |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | the street map (ODbL) |
+
+Government data is used under each source's licence, which is CC BY 4.0 for most of
+it. The numbers in the app are summaries; check the source before making decisions.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The data keeps its own licences
+(see above).
