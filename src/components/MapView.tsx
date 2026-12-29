@@ -12,7 +12,7 @@ import "leaflet/dist/leaflet.css";
 import L, { type StyleFunction } from "leaflet";
 import { useSchoolZones } from "../hooks/useSchoolZones";
 import type { SearchResult } from "../types/search";
-import type { TopicId } from "../types/topics";
+import type { MapFilters } from "../types/filters";
 import type { ZoneCollection, ZoneProperties } from "../types/zones";
 import { makeMarkerIcon } from "../utils/markerIcon";
 import { HAMILTON } from "../constants/map";
@@ -26,9 +26,9 @@ import SuburbsLayer from "./SuburbsLayer";
 // show a broken image with Vite (the default looks for its images in the wrong place).
 
 type MapViewProps = {
-  /** The topic toggles ("Schools for kids", "Rent"): the only thing that decides
-      which markers are drawn */
-  topics: TopicId[];
+  /** The filter chips (kinds of school, suburbs): the only thing that
+      decides which markers are drawn */
+  filters: MapFilters;
   /** Picked in the search: where the map goes and what is highlighted */
   selected: SearchResult | null;
   /** School dot clicked on the map: show its zone (nothing else changes) */
@@ -40,7 +40,7 @@ type MapViewProps = {
 };
 
 export default function MapView({
-  topics,
+  filters,
   selected,
   focusedSchoolId,
   focusedSuburbId,
@@ -100,17 +100,18 @@ export default function MapView({
           onlyHighlighted
         />
 
-        {/* Markers come only from the topic toggles, whatever was picked in the
+        {/* Markers come only from the filter chips, whatever was picked in the
             search. Schools last, so their markers are drawn on top. */}
-        {topics.includes("rent") && (
+        {filters.suburbs && (
           <RentLayer
             focusId={focusedSuburbId}
             onSuburbClick={onSuburbClick}
             onSuburbHover={setHoveredSuburbId}
           />
         )}
-        {topics.includes("schools") && (
+        {filters.schools.length > 0 && (
           <SchoolsLayer
+            ticked={filters.schools}
             focusId={zoneSchoolId}
             onSchoolClick={onSchoolClick}
             onSchoolHover={setHoveredSchoolId}

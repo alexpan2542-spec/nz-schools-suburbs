@@ -5,8 +5,8 @@ import MapView from "../components/MapView";
 import SchoolDetails from "../components/SchoolDetails";
 import SearchPanel from "../components/SearchPanel";
 import SuburbDetails from "../components/SuburbDetails";
-import { DEFAULT_TOPICS } from "../constants/topics";
-import type { TopicId } from "../types/topics";
+import { DEFAULT_FILTERS } from "../constants/filters";
+import type { MapFilters } from "../types/filters";
 import type { SearchResult } from "../types/search";
 
 /** What the details panel shows (null = closed) */
@@ -15,8 +15,8 @@ type PanelItem = { type: "school" | "suburb"; id: number };
 /** The "I am new here" map app (route /schools-suburbs) */
 export default function MapPage() {
   // Lives here (not in the search panel) because the map needs it too:
-  // the toggles alone decide which markers the map draws.
-  const [topics, setTopics] = useState<TopicId[]>(DEFAULT_TOPICS);
+  // the chips alone decide which markers the map draws.
+  const [filters, setFilters] = useState<MapFilters>(DEFAULT_FILTERS);
 
   // Two kinds of action, so two kinds of state:
   // - Search (dropdown): a new round. Clears the map, shows the picked item,
@@ -62,9 +62,9 @@ export default function MapPage() {
   return (
     <div className="app">
       {/* React 19 moves <title> into <head> by itself */}
-      <title>I am new here</title>
+      <title>NZ Schools & Suburbs</title>
       <MapView
-        topics={topics}
+        filters={filters}
         selected={selected}
         focusedSchoolId={focusedSchoolId}
         focusedSuburbId={focusedSuburbId}
@@ -75,8 +75,8 @@ export default function MapPage() {
           the result panel under it (it fills the rest of the height and scrolls) */}
       <div className="side-column">
         <SearchPanel
-          topics={topics}
-          onTopicsChange={setTopics}
+          filters={filters}
+          onFiltersChange={setFilters}
           onSelect={handleSearchSelect}
         />
 

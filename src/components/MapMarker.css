@@ -59,7 +59,7 @@
 /* The text under the icon: a small white pill, centred */
 .map-marker__label {
   position: absolute;
-  top: calc(100% + 2px);
+  top: calc(100% + 5px); /* a small gap, so the text doesn't touch the icon */
   left: 50%;
   transform: translateX(-50%);
 

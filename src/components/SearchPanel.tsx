@@ -1,19 +1,19 @@
-import type { TopicId } from "../types/topics";
+import type { MapFilters as Filters } from "../types/filters";
 import type { SearchResult } from "../types/search";
 import SearchBar from "./SearchBar";
-import TopicPicker from "./TopicPicker";
+import MapFilters from "./MapFilters";
 import "./SearchPanel.css";
 
 type SearchPanelProps = {
-  topics: TopicId[];
-  onTopicsChange: (topics: TopicId[]) => void;
+  filters: Filters;
+  onFiltersChange: (filters: Filters) => void;
   onSelect: (result: SearchResult) => void;
 };
 
-/** The search card at the top of the left column: header, topic chips and the search bar. */
+/** The search card at the top of the left column: header, filter chips and the search bar. */
 export default function SearchPanel({
-  topics,
-  onTopicsChange,
+  filters,
+  onFiltersChange,
   onSelect,
 }: SearchPanelProps) {
   return (
@@ -21,7 +21,7 @@ export default function SearchPanel({
       <h1 id="search-panel-title" className="search-panel__title">
         I am new here, I want to know…
       </h1>
-      <TopicPicker selected={topics} onChange={onTopicsChange} />
+      <MapFilters filters={filters} onChange={onFiltersChange} />
       <SearchBar onSelect={onSelect} />
     </section>
   );

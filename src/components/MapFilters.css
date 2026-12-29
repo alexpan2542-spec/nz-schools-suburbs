@@ -1,4 +1,4 @@
-.topic-picker {
+.map-filters {
   display: flex;
   flex-wrap: wrap; /* chips go to a second line on narrow screens */
   gap: 8px;
@@ -48,13 +48,6 @@
 .chip--more:focus-visible {
   outline: 2px solid #1a73e8;
   outline-offset: 2px;
-}
-
-.chip__tick {
-  width: 18px;
-  height: 18px;
-  margin-left: -4px;
-  fill: currentColor;
 }
 
 .chip--more {

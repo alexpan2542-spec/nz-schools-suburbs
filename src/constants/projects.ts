@@ -4,12 +4,13 @@ import type { Project } from "../types/projects";
 export const PROJECTS: Project[] = [
   {
     id: "schools-suburbs",
-    name: "I am new here",
-    tagline: "Local answers for students and families new to NZ",
+    name: "NZ Schools & Suburbs",
+    tagline: "Find the right suburb and school for your kids in NZ",
     summary:
-      "Built on NZ open data for people who have just arrived. It answers local " +
-      "questions that are hard to find with a web search: which school zone a street " +
-      "is in, and what renters really pay in each suburb.",
+      "When I moved to New Zealand with my two kids, I didn't know which suburb to " +
+      "rent in, or which school would suit my daughter. The answers were spread " +
+      "across many government websites. This app brings that official open data " +
+      "together on one map, to help parents who are new to NZ, like I was.",
     features: [
       "Search 67 districts, 2,159 suburbs and 2,561 schools in the browser",
       "School zones, including upcoming zones",
