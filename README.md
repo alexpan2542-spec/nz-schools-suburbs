@@ -3,7 +3,7 @@
 A map for families who are new to New Zealand: compare schools, school zones, rent and
 suburb facts in one place.
 
-**Live:** https://nz-schools-suburbs.vercel.app ·
+**Live:** https://alexpan-nz.vercel.app/schools-suburbs ·
 **API:** [nz-data-backend](https://github.com/alexpan2542-spec/nz-data-backend)
 
 [![CI](https://github.com/alexpan2542-spec/nz-schools-suburbs/actions/workflows/ci.yml/badge.svg)](https://github.com/alexpan2542-spec/nz-schools-suburbs/actions/workflows/ci.yml)
@@ -54,8 +54,8 @@ asks for what one screen needs. The app calls relative URLs (`/api/...`): Vite's
 sends them to the local API in development, and a Vercel rewrite sends them to the live
 API.
 
-The home page (`/`) is a small portfolio page that links my projects; the app itself
-is at `/schools-suburbs`.
+The home page, [alexpan-nz.vercel.app](https://alexpan-nz.vercel.app), is my portfolio
+page that links my projects; the app itself is at `/schools-suburbs`.
 
 ## Run it locally
 
